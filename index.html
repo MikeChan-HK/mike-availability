@@ -29,7 +29,7 @@ button{
 
 /* headline row: refresh at far right of the big headline */
 .headrow{display:flex;gap:16px;align-items:flex-end;margin:4px 0 10px}
-#refresh{flex:none;margin-left:auto;margin-bottom:6px;border:3px solid var(--border);padding:8px 10px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
+#refresh{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;margin-left:auto;margin-bottom:6px;border:3px solid var(--border);padding:8px 10px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
 #refresh:hover{background:var(--accent);color:var(--on-accent)}
 @media(max-width:640px){.headrow{flex-direction:column;align-items:stretch;gap:16px}h1{font-size:13vw;min-width:0}#refresh{width:100%;margin:0;padding:12px;font-size:12px;letter-spacing:.14em;min-height:48px}}
 
@@ -198,7 +198,7 @@ footer .msg{color:var(--text);margin-top:8px;font-size:16px}
 
 <header class="headrow">
   <h1>Mike's<br>Availability</h1>
-  <button id="refresh" aria-label="Refresh">Refresh</button>
+  <button id="refresh" aria-label="Refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button>
 </header>
 
 <section class="bestgroup">
