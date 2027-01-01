@@ -202,7 +202,7 @@ footer .msg{color:var(--text);margin-top:8px;font-size:16px}
 const HKT = 8*3600*1000, WIN_START = 10, WIN_END = 21, CUTOFF = "2027-01-07";
 const DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-let DATA = null, DAYS = [], view = "week", bestKey = null, monthOffset = 0;
+let DATA = null, DAYS = [], view = "month", bestKey = null, monthOffset = 0;
 const filters = {types:new Set(), parts:new Set(), hours:"any"};
 
 function hktParts(ms){ const d = new Date(ms + HKT); return {y:d.getUTCFullYear(), m:d.getUTCMonth(), d:d.getUTCDate(), dow:d.getUTCDay()}; }
