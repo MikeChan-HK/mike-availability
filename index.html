@@ -75,8 +75,11 @@ button.opt.on{background:var(--black);color:var(--white);border-color:var(--whit
 .weekhead{background:var(--black);color:var(--white);border:3px solid var(--border);border-bottom:none;padding:10px 14px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-top:22px}
 
 .colhead{display:grid;grid-template-columns:76px 58px 1fr auto;gap:12px;border:3px solid var(--border);border-bottom:2px solid var(--border);padding:8px 14px;font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;background:var(--surface)}
-.dayrow{display:grid;grid-template-columns:76px 58px 1fr auto;gap:12px;border:3px solid var(--border);border-top:none;padding:14px;background:var(--surface);cursor:pointer;align-items:start}
-.dayrow>div:nth-child(3){text-align:right}
+.dayrow{display:grid;grid-template-columns:76px 58px minmax(0,1fr) auto;grid-template-areas:"date dow pill chev" "date dow body chev";gap:6px 12px;border:3px solid var(--border);border-top:none;padding:14px;background:var(--surface);cursor:pointer;align-items:start}
+.dayrow .date{grid-area:date}.dayrow .dow{grid-area:dow}
+.dayrow .pillwrap{grid-area:pill;text-align:right}
+.dayrow .rowbody{grid-area:body;text-align:right;min-width:0}
+.dayrow .rowchev{grid-area:chev}
 .dayrow.free{background:var(--accent);color:var(--on-accent)}
 .dayrow.full{background:#171716}
 .dayrow .date{font-weight:900;text-transform:uppercase;line-height:1.2}
@@ -198,8 +201,10 @@ footer .msg{color:var(--text);margin-top:8px;font-size:16px}
   .month-title{font-size:19px;margin:26px 0 12px}
   .weekhead{margin-top:28px;padding:9px 12px;font-size:13px}
   .colhead{padding:7px 12px;font-size:13px}
-  .colhead,.dayrow{grid-template-columns:62px 46px minmax(0,1fr);gap:10px}
+  .dayrow{grid-template-columns:62px 46px minmax(0,1fr);grid-template-areas:"date dow pill" "body body body";gap:10px}
   .dayrow>div{min-width:0}
+  .dayrow .rowbody{text-align:left}
+  .dayrow .rowbody:empty{display:none}
   .colhead>div:nth-child(3){text-align:right}
   .colhead>div:nth-child(4){display:none}
   .dayrow{padding:14px 12px}
@@ -436,7 +441,8 @@ function dayRow(day){
   return '<article class="dayrow '+day.status+(day.status==="full"?" hatch":"")+'" data-key="'+day.key+'" tabindex="0">'
     +'<div class="date"><span class="tnum">'+pad2(day.d)+"</span> "+MON[day.m].slice(0,3)+"</div>"
     +'<div class="dow">'+DOW[day.dow].slice(0,3)+"</div>"
-    +'<div>'+pill(day)+freeRanges+actHtml(day)+squares(day)+"</div>"
+    +'<div class="pillwrap">'+pill(day)+"</div>"
+    +'<div class="rowbody">'+freeRanges+actHtml(day)+squares(day)+"</div>"
     +'<span class="rowchev" aria-hidden="true">&#8250;</span>'
     +"</article>";
 }
