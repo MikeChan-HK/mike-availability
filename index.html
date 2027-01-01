@@ -89,6 +89,8 @@ button.opt.on{background:var(--black);color:var(--white);border-color:var(--whit
 .dayrow .freeranges .dot{color:var(--free)}
 .dayrow .act{margin-top:8px;font-size:15px}
 .dayrow .act .act-title{font-weight:800}
+.mode{display:inline-block;border:2px solid var(--dim);color:var(--dim);padding:1px 7px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.mode.on{border-color:var(--free);color:var(--free)}
 .dayrow .note{margin-top:6px;font-size:14px;font-weight:700}
 .rowchev{font-size:30px;font-weight:900;color:var(--dim);line-height:1;align-self:center}
 .dayrow.free .rowchev{color:var(--on-accent)}
@@ -348,9 +350,14 @@ function squares(day){
   }
   return out+'</div><div class="sq-hours tnum"><span>10:00</span><span>21:00</span></div>';
 }
+function modeTag(a){
+  const t = ((a.title||"")+" "+(a.location||"")).toLowerCase();
+  const online = /online|zoom|google meet|teams|livestream|live stream|youtube|webinar|virtual/.test(t);
+  return '<span class="mode '+(online?"on":"off")+'">'+(online?"Online":"Offline")+"</span>";
+}
 function actHtml(day){
   return day.acts.map(a=>'<div class="act"><span class="act-title">'+esc(a.title)+'</span> '
-    +'<span class="tnum">'+fmtTime(a.s)+"–"+fmtTime(a.e)+"</span>"
+    +'<span class="tnum">'+fmtTime(a.s)+"–"+fmtTime(a.e)+"</span> "+modeTag(a)
     +"</div>").join("");
 }
 
@@ -496,7 +503,7 @@ function openDetail(key){
   const freeList = day.status==="full"
     ? "<div>Not free this day.</div>"
     : day.freeBlocks.map(([s,e])=>'<div><span class="dot">&#9679;</span> Free <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
-  const actCards = day.acts.map(a=>'<div class="act-card"><div class="ac-title">'+esc(a.title)+"</div>"
+  const actCards = day.acts.map(a=>'<div class="act-card"><div class="ac-title">'+esc(a.title)+" "+modeTag(a)+"</div>"
     +'<div class="ac-when tnum">'+fmtTime(a.s)+"–"+fmtTime(a.e)+"</div>"
     +(a.location?'<div class="ac-loc">'+esc(a.location)+"</div>":"")+"</div>").join("");
   const busyList = day.merged
