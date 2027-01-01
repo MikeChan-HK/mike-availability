@@ -444,7 +444,7 @@ function dayRow(day){
 function renderWeek(main){
   const fortnight = DAYS.slice(0,14).filter(matches);
   if (!fortnight.length){ main.innerHTML = '<div class="empty">No day matches these filters.</div>'; return; }
-  let html = '<div class="colhead"><span>Date</span><span>Day</span><span>Status</span><span></span></div>', currentWeek = null;
+  let html = "", currentWeek = null;
   for (const day of fortnight){
     const monday = day.base - ((day.dow+6)%7)*86400000;
     if (monday !== currentWeek){
