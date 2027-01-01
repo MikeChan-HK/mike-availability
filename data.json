@@ -1,5 +1,5 @@
 {
-  "asOf": "2027-01-01T16:43:50.688Z",
+  "asOf": "2027-01-01T18:22:12.896Z",
   "busy": [
     {
       "end": "2027-01-02T10:00:00.000Z",
@@ -12,6 +12,10 @@
     {
       "end": "2027-01-05T11:15:00.000Z",
       "start": "2027-01-05T08:45:00.000Z"
+    },
+    {
+      "end": "2027-01-06T08:00:00.000Z",
+      "start": "2027-01-06T06:00:00.000Z"
     },
     {
       "end": "2027-01-07T16:00:00.000Z",
@@ -108,6 +112,26 @@
     {
       "end": "2027-02-06T14:00:00.000Z",
       "start": "2027-02-06T10:30:00.000Z"
+    },
+    {
+      "end": "2027-02-07T08:00:00.000Z",
+      "start": "2027-02-07T06:00:00.000Z"
+    },
+    {
+      "end": "2027-02-09T11:15:00.000Z",
+      "start": "2027-02-09T08:45:00.000Z"
+    },
+    {
+      "end": "2027-02-12T15:00:00.000Z",
+      "start": "2027-02-12T11:45:00.000Z"
+    },
+    {
+      "end": "2027-02-13T14:00:00.000Z",
+      "start": "2027-02-13T10:30:00.000Z"
+    },
+    {
+      "end": "2027-02-14T08:00:00.000Z",
+      "start": "2027-02-14T06:00:00.000Z"
     }
   ],
   "publicActivities": [
@@ -236,6 +260,34 @@
       "location": "The Vine, Wan Chai",
       "start": "2027-02-06T10:30:00.000Z",
       "title": "Oneighty Event"
+    },
+    {
+      "certainty": "confirmed",
+      "end": "2027-02-07T08:00:00.000Z",
+      "location": "The Vine Church, 29 Burrows Street, Wanchai",
+      "start": "2027-02-07T06:00:00.000Z",
+      "title": "Church — The Vine"
+    },
+    {
+      "certainty": "confirmed",
+      "end": "2027-02-12T15:00:00.000Z",
+      "location": "Island Evangelical Community Church (ECC), 633 King's Rd, Tsat Tsz Mui, Hong Kong Island, Hong Kong",
+      "start": "2027-02-12T11:45:00.000Z",
+      "title": "Island ECC - Vessel"
+    },
+    {
+      "certainty": "confirmed",
+      "end": "2027-02-13T14:00:00.000Z",
+      "location": "The Vine, Wan Chai",
+      "start": "2027-02-13T10:30:00.000Z",
+      "title": "Oneighty Event"
+    },
+    {
+      "certainty": "confirmed",
+      "end": "2027-02-14T08:00:00.000Z",
+      "location": "The Vine Church, 29 Burrows Street, Wanchai",
+      "start": "2027-02-14T06:00:00.000Z",
+      "title": "Church — The Vine"
     }
   ]
 }
