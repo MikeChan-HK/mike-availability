@@ -198,14 +198,15 @@ footer .msg{color:var(--text);margin-top:8px;font-size:16px}
   .month-title{font-size:19px;margin:26px 0 12px}
   .weekhead{margin-top:28px;padding:9px 12px;font-size:13px}
   .colhead{padding:7px 12px;font-size:13px}
-  .colhead,.dayrow{grid-template-columns:62px 46px 1fr;gap:10px}
+  .colhead,.dayrow{grid-template-columns:62px 46px minmax(0,1fr);gap:10px}
+  .dayrow>div{min-width:0}
   .colhead>div:nth-child(3){text-align:right}
   .colhead>div:nth-child(4){display:none}
   .dayrow{padding:14px 12px}
   .dayrow .date{font-size:15px}
   .dayrow .dow{font-size:14px}
   .rowchev{display:none}
-  .dayrow .freeranges,.dayrow .act{font-size:14px;white-space:nowrap}
+  .dayrow .freeranges,.dayrow .act{font-size:14px;line-height:1.45;overflow-wrap:break-word}
   .dayrow .act{margin-top:10px}
   .squares{margin-top:12px}
   .sq{height:12px}
