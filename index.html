@@ -27,9 +27,9 @@ button{
 .wrap{max-width:48rem;margin:0 auto;padding:20px 16px 48px}
 @media(min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
 
-/* headline row: refresh at far left of the big headline */
+/* headline row: refresh at far right of the big headline */
 .headrow{display:flex;gap:16px;align-items:flex-start;margin:4px 0 26px}
-#refresh{flex:none;border:3px solid var(--border);padding:8px 10px;margin-top:12px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
+#refresh{flex:none;margin-left:auto;border:3px solid var(--border);padding:8px 10px;margin-top:12px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
 #refresh:hover{background:var(--accent);color:var(--on-accent)}
 @media(max-width:640px){.headrow{gap:12px}#refresh{padding:8px;font-size:11px;margin-top:8px}}
 
@@ -173,8 +173,8 @@ footer .msg{color:var(--text);margin-top:8px;font-size:15px}
 <div class="wrap">
 
 <header class="headrow">
-  <button id="refresh" aria-label="Refresh">Refresh</button>
   <h1>Mike's<br>Availability</h1>
+  <button id="refresh" aria-label="Refresh">Refresh</button>
 </header>
 
 <section class="bestgroup">
