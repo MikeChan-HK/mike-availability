@@ -531,8 +531,12 @@ function openDetail(key){
   let segs = "";
   const segList = day.key<CUTOFF ? [[day.w0,day.w1]] : day.merged;
   for (const [s,e] of segList){
-    const covered = day.acts.some(a=>a.s<=s && a.e>=e);
-    segs += '<div class="seg '+(covered?"activity":"busy")+'" style="left:'
+    segs += '<div class="seg busy" style="left:'
+      +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
+  }
+  if (day.key>=CUTOFF) for (const a of day.acts){
+    const s=Math.max(a.s,day.w0), e=Math.min(a.e,day.w1);
+    if (e>s) segs += '<div class="seg activity" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
   for (const [s,e] of (day.negMerged||[])){
@@ -547,8 +551,20 @@ function openDetail(key){
     +(a.location?'<div class="ac-loc">'+esc(a.location)+"</div>":"")+'<div class="ac-loc">Open to join Mike</div></div>').join("");
   const negList = (day.negMerged||[])
     .map(([s,e])=>'<div>Negotiable <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
-  const busyList = day.merged
-    .filter(([s,e])=>!day.acts.some(a=>a.s<=s && a.e>=e))
+  const busyParts = [];
+  for (const [s,e] of day.merged){
+    let parts=[[s,e]];
+    for (const a of day.acts){
+      const next=[];
+      for (const [ps,pe] of parts){
+        if (a.e<=ps || a.s>=pe) next.push([ps,pe]);
+        else { if (a.s>ps) next.push([ps,a.s]); if (a.e<pe) next.push([a.e,pe]); }
+      }
+      parts=next;
+    }
+    busyParts.push(...parts);
+  }
+  const busyList = busyParts
     .map(([s,e])=>'<div>Busy <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
   document.getElementById("sheet").innerHTML =
     '<div class="d-date">'+DOW[day.dow]+" · "+MON[day.m]+" "+day.y+"</div>"
