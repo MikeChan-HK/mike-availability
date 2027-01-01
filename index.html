@@ -579,7 +579,7 @@ function openDetail(key){
     +'<div class="timeline">'+segs+"</div>"
     +'<div class="ticks tnum"><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span><span>21:00</span></div>'
     +'<div class="d-full"><span class="tnum">'+Math.round(day.fullness*100)+"%</span> full</div>"
-    +'<div class="d-section">Still free</div><div class="d-free">'+freeList+"</div>"
+    +((day.key>=CUTOFF && day.freeBlocks.length)?'<div class="d-section">Still free</div><div class="d-free">'+freeList+"</div>":"")
     +(actCards?'<div class="d-section">Open to join</div>'+actCards:"")
     +(negList?'<div class="d-section">Negotiable</div><div class="d-busy">'+negList+"</div>":"")
     +(busyList?'<div class="d-section">Busy times</div><div class="d-busy">'+busyList+"</div>":"")
