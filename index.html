@@ -164,32 +164,53 @@ footer .msg{color:var(--text);margin-top:8px;font-size:16px}
 #backBtn{width:100%;background:var(--black);color:var(--white);border:3px solid var(--border);padding:15px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-top:26px;min-height:52px}
 @media(max-width:640px){.sheet{margin:14px;padding:20px 16px}}
 
-/* mobile breathing room */
+/* mobile: scaled-down components, hierarchy first, spacing kept */
 @media(max-width:640px){
-  .wrap{padding:26px 18px 64px}
-  .headrow{margin:6px 0 30px}
-  .best-head{padding:12px 18px}
-  .best-body{padding:24px 18px}
-  .best-reason{margin-top:18px}
-  .pickedby{margin-top:20px;gap:8px}
-  #filterBtn{padding:16px 18px;min-height:54px}
-  #filters{padding:22px 18px}
-  .viewswitch{margin:34px 0 26px}
-  .viewswitch button{padding:16px;min-height:54px}
-  .legend{gap:18px;margin-bottom:20px}
-  .month{gap:7px}
-  .mcell{min-height:78px;padding:8px}
-  .month-title{margin:32px 0 14px}
-  .weekhead{margin-top:32px;padding:12px 14px}
+  .wrap{padding:22px 16px 56px}
+  .headrow{margin:4px 0 26px}
+  h1{font-size:11vw}
+  #updatedLine{margin-top:10px;font-size:13px}
+  .best-head{padding:9px 14px;font-size:13px}
+  .best-body{padding:16px 14px}
+  .best-flex{gap:14px}
+  .best-num{font-size:clamp(3.6rem,15vw,5rem)}
+  .best-month{font-size:clamp(1.35rem,5.2vw,1.8rem)}
+  .best-when{font-size:14px;margin-top:4px}
+  .best-chev{font-size:32px;padding-bottom:6px}
+  .best-reason{margin-top:12px;font-size:15px}
+  .pickedby{margin-top:14px;gap:6px}
+  #filterBtn{padding:10px 14px;min-height:44px;font-size:14px;letter-spacing:.1em}
+  #clearBtn{padding:0 14px;min-height:44px;font-size:14px}
+  #filters{padding:16px 14px}
+  button.opt{padding:8px 14px;min-height:44px;font-size:15px}
+  .viewswitch{margin:28px 0 22px}
+  .viewswitch button{padding:10px;min-height:44px;font-size:14px;letter-spacing:.12em}
+  .monthnav{gap:8px;margin-bottom:12px}
+  .monthnav button{width:44px;height:44px;font-size:15px}
+  .monthnav .mlabel{font-size:13px;letter-spacing:.08em}
+  .legend{gap:14px;margin-bottom:16px;font-size:13px}
+  .legend .sw{width:12px;height:12px;margin-right:5px}
+  .month{gap:5px}
+  .mhead{font-size:13px}
+  .mcell{min-height:68px;padding:6px}
+  .mcell .n{font-size:16px}
+  .mcell .hint2{font-size:13px;line-height:1.25}
+  .month-title{font-size:19px;margin:26px 0 12px}
+  .weekhead{margin-top:28px;padding:9px 12px;font-size:13px}
+  .colhead{padding:7px 12px;font-size:13px}
   .colhead,.dayrow{grid-template-columns:62px 46px 1fr;gap:10px}
   .colhead>div:nth-child(3){text-align:right}
   .colhead>div:nth-child(4){display:none}
-  .dayrow{padding:18px 14px}
+  .dayrow{padding:14px 12px}
+  .dayrow .date{font-size:15px}
+  .dayrow .dow{font-size:14px}
   .rowchev{display:none}
   .dayrow .freeranges,.dayrow .act{font-size:14px;white-space:nowrap}
-  .dayrow .act{margin-top:12px}
-  .squares{margin-top:14px}
-  footer{margin-top:52px;padding-top:20px}
+  .dayrow .act{margin-top:10px}
+  .squares{margin-top:12px}
+  .sq{height:12px}
+  footer{margin-top:44px;padding-top:16px;font-size:13px}
+  footer .msg{font-size:14px;margin-top:6px}
 }
 </style>
 </head>
