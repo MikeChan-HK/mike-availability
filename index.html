@@ -565,7 +565,8 @@ function openDetail(key){
     busyParts.push(...parts);
   }
   const busyList = busyParts
-    .map(([s,e])=>'<div>'+(day.acts.some(a=>a.e===s)?'Travel home':'Busy')+' <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
+    .filter(([s,e])=>!day.acts.some(a=>a.e===s))
+    .map(([s,e])=>'<div>Busy <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
   document.getElementById("sheet").innerHTML =
     '<div class="d-date">'+DOW[day.dow]+" · "+MON[day.m]+" "+day.y+"</div>"
     +'<h2><span class="tnum">'+pad2(day.d)+"</span> "+MON[day.m].slice(0,3)+"</h2>"
