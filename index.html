@@ -28,7 +28,7 @@ button{
 @media(min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
 
 .headrow{margin:4px 0 10px}
-#updatedLine{margin-top:14px;color:var(--dim);font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+#updatedLine{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--dim);font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
 #updatedLine .stale{color:var(--accent)}
 
 h1{font-size:clamp(2.5rem,13vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
@@ -530,8 +530,9 @@ function renderFooter(){
   const asOf = Date.parse(DATA.asOf), p = hktParts(asOf);
   const stale = Date.now() - asOf > 36*3600000;
   document.getElementById("updatedLine").innerHTML =
-    'Updated <span class="tnum">'+p.d+" "+MON[p.m].slice(0,3)+" "+fmtTime(asOf)+"</span> HKT"
-    +(stale?' · <span class="stale">Data may be stale</span>':"");
+    "<span>Updated</span>"
+    +'<span class="tnum">'+p.d+" "+MON[p.m].slice(0,3)+" "+fmtTime(asOf)+" HKT"
+    +(stale?' · <span class="stale">Data may be stale</span>':"")+"</span>";
   document.getElementById("footer").innerHTML =
     '<div class="msg">Message Mike yourself to arrange a day.</div>';
 }
