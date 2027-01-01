@@ -27,18 +27,13 @@ button{
 .wrap{max-width:48rem;margin:0 auto;padding:20px 16px 48px}
 @media(min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
 
-/* signage strip */
-.signage{display:flex;border:3px solid var(--border);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-.signage .cell{padding:10px 14px;display:flex;align-items:center}
-.signage .mike{background:var(--black);color:var(--white)}
-.signage .freedays{border-left:3px solid var(--border)}
-.signage .hkt{border-left:3px solid var(--border);color:var(--dim);display:none}
-@media(min-width:640px){.signage .hkt{display:flex}}
-.signage .spacer{flex:1}
-#refresh{border-left:3px solid var(--border);padding:10px 14px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
+/* headline row: refresh at far left of the big headline */
+.headrow{display:flex;gap:16px;align-items:flex-start;margin:4px 0 26px}
+#refresh{flex:none;border:3px solid var(--border);padding:8px 10px;margin-top:12px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
 #refresh:hover{background:var(--accent);color:var(--on-accent)}
+@media(max-width:640px){.headrow{gap:12px}#refresh{padding:8px;font-size:11px;margin-top:8px}}
 
-h1{font-size:clamp(2.5rem,13vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;margin:22px 0 26px}
+h1{font-size:clamp(2.5rem,13vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
 
 /* best day + filters group */
 .bestgroup{border:3px solid var(--border)}
@@ -177,15 +172,10 @@ footer .msg{color:var(--text);margin-top:8px;font-size:15px}
 <body>
 <div class="wrap">
 
-<header class="signage">
-  <div class="cell mike">Mike</div>
-  <div class="cell freedays">Free Days</div>
-  <div class="cell hkt">HKT 10:00–21:00</div>
-  <div class="spacer"></div>
+<header class="headrow">
   <button id="refresh" aria-label="Refresh">Refresh</button>
+  <h1>Mike's<br>Availability</h1>
 </header>
-
-<h1>Mike's<br>Availability</h1>
 
 <section class="bestgroup">
   <div class="best-head"><span>Best Day</span><span class="count tnum" id="bestCount"></span></div>
