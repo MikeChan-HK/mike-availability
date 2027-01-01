@@ -383,7 +383,7 @@ function dayRow(day){
       + day.freeBlocks.map(([s,e])=>'<span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span>").join(", ")
       + "</div>"
     : "";
-  const note = day.key<CUTOFF ? '<div class="note">Not taking plans before 7 Jan</div>' : "";
+  const note = "";
   return '<article class="dayrow '+day.status+(day.status==="full"?" hatch":"")+'" data-key="'+day.key+'" tabindex="0">'
     +'<div class="no tnum">'+pad2(day.idx+1)+"</div>"
     +'<div class="date"><span class="tnum">'+pad2(day.d)+"</span> "+MON[day.m].slice(0,3)+"</div>"
@@ -474,7 +474,7 @@ function openDetail(key){
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
   const explain = day.key<CUTOFF
-    ? "Not taking plans before 7 Jan. Anything already on the calendar still shows below."
+    ? "Mike is not free this day."
     : day.status==="free" ? "Mike is free all day. Message him to arrange something."
     : day.status==="partly" ? "Mike is partly free. The longest open stretch runs "+bestReason(day).replace("Longest free stretch: ","").toLowerCase()+"."
     : "Mike is not free this day.";
