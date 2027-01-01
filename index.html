@@ -308,7 +308,7 @@ function buildDays(){
     if (cur<w1) freeBlocks.push([cur,w1]);
     const busyMs = merged.reduce((t,[s,e])=>t+e-s,0);
     const longest = freeBlocks.reduce((t,[s,e])=>Math.max(t,(e-s)/3600000),0);
-    let status = busyMs===0 ? "free" : (longest===0 ? "full" : "partly");
+    let status = (busyMs===0 && negMerged.length===0) ? "free" : (longest===0 ? "full" : "partly");
     if (key < CUTOFF) status = "full";
     DAYS.push({key,y:p.y,m:p.m,d:p.d,dow:p.dow,base,w0,w1,merged,negMerged,acts,freeBlocks,longest,status,
       fullness: status==="full" ? 1 : busyMs/((WIN_END-WIN_START)*3600000), idx:i});
@@ -506,7 +506,8 @@ function renderMonth(main){
     + '<div class="legend">'
     + '<span><span class="sw free"></span>Free</span>'
     + '<span><span class="sw partly"></span>Partly free</span>'
-    + '<span><span class="sw full hatch"></span>Not free</span></div>'
+    + '<span><span class="sw full hatch"></span>Not free</span>'
+    + '<span><span class="sw negotiable"></span>Negotiable</span></div>'
     + monthGrid(y1,m1) + monthGrid(next.getUTCFullYear(), next.getUTCMonth());
   document.getElementById("mPrev").onclick = ()=>{ monthOffset--; renderMain(); };
   document.getElementById("mNext").onclick = ()=>{ monthOffset++; renderMain(); };
@@ -533,7 +534,7 @@ function openDetail(key){
     segs += '<div class="seg '+(covered?"activity":"busy")+'" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
-  if (day.key>=CUTOFF) for (const [s,e] of (day.negMerged||[])){
+  for (const [s,e] of (day.negMerged||[])){
     segs += '<div class="seg negotiable" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
