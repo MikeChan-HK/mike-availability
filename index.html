@@ -31,7 +31,7 @@ button{
 .headrow{display:flex;gap:16px;align-items:flex-end;margin:4px 0 10px}
 #refresh{flex:none;margin-left:auto;margin-bottom:6px;border:3px solid var(--border);padding:8px 10px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
 #refresh:hover{background:var(--accent);color:var(--on-accent)}
-@media(max-width:640px){.headrow{gap:10px}h1{font-size:10vw;min-width:0}#refresh{padding:6px 7px;font-size:9px;letter-spacing:.05em;margin-bottom:3px;min-height:38px}}
+@media(max-width:640px){.headrow{flex-direction:column;align-items:stretch;gap:16px}h1{font-size:13vw;min-width:0}#refresh{width:100%;margin:0;padding:12px;font-size:12px;letter-spacing:.14em;min-height:48px}}
 
 h1{font-size:clamp(2.5rem,13vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
 
