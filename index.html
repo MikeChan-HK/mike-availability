@@ -309,9 +309,9 @@ function buildDays(){
     const busyMs = merged.reduce((t,[s,e])=>t+e-s,0);
     const longest = freeBlocks.reduce((t,[s,e])=>Math.max(t,(e-s)/3600000),0);
     let status = (busyMs===0 && negMerged.length===0) ? "free" : (longest===0 ? "full" : "partly");
-    if (key < CUTOFF) status = "full";
+    if (key < CUTOFF && status==="free") status = "full";
     DAYS.push({key,y:p.y,m:p.m,d:p.d,dow:p.dow,base,w0,w1,merged,negMerged,acts,freeBlocks,longest,status,
-      fullness: status==="full" ? 1 : busyMs/((WIN_END-WIN_START)*3600000), idx:i});
+      fullness: Math.min(1,(busyMs+negMerged.reduce((t,[s,e])=>t+e-s,0))/((WIN_END-WIN_START)*3600000)), idx:i});
   }
 }
 
@@ -529,7 +529,7 @@ function openDetail(key){
   const day = DAYS.find(d=>d.key===key); if(!day) return;
   const span = day.w1 - day.w0;
   let segs = "";
-  const segList = day.key<CUTOFF ? [[day.w0,day.w1]] : day.merged;
+  const segList = day.merged;
   for (const [s,e] of segList){
     segs += '<div class="seg busy" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
@@ -543,7 +543,7 @@ function openDetail(key){
     segs += '<div class="seg negotiable" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
-  const freeList = day.status==="full"
+  const freeList = day.freeBlocks.length===0
     ? "<div>Not free this day.</div>"
     : day.freeBlocks.map(([s,e])=>'<div><span class="dot">&#9679;</span> Free <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
   const actCards = day.acts.map(a=>'<div class="act-card"><div class="ac-title">'+esc(a.title)+"</div>"
