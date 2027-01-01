@@ -582,7 +582,7 @@ function openDetail(key){
     +((day.key>=CUTOFF && day.freeBlocks.length)?'<div class="d-section">Still free</div><div class="d-free">'+freeList+"</div>":"")
     +(actCards?'<div class="d-section">Open to join</div>'+actCards:"")
     +(negList?'<div class="d-section">Negotiable</div><div class="d-busy">'+negList+"</div>":"")
-    +(busyList?'<div class="d-section">Busy times</div><div class="d-busy">'+busyList+"</div>":"")
+    +((busyList && day.key>=CUTOFF && day.freeBlocks.length)?'<div class="d-section">Busy times</div><div class="d-busy">'+busyList+"</div>":"")
     +'<button id="backBtn">Back</button>';
   document.getElementById("detail").classList.add("open");
   document.getElementById("backBtn").onclick = closeDetail;
