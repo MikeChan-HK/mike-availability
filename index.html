@@ -31,7 +31,7 @@ button{
 .headrow{display:flex;gap:16px;align-items:flex-end;margin:4px 0 10px}
 #refresh{flex:none;margin-left:auto;margin-bottom:6px;border:3px solid var(--border);padding:8px 10px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
 #refresh:hover{background:var(--accent);color:var(--on-accent)}
-@media(max-width:640px){.headrow{gap:10px}h1{font-size:11.5vw;min-width:0}#refresh{padding:6px 8px;font-size:10px;letter-spacing:.06em;margin-bottom:4px;min-height:40px}}
+@media(max-width:640px){.headrow{gap:10px}h1{font-size:10vw;min-width:0}#refresh{padding:6px 7px;font-size:9px;letter-spacing:.05em;margin-bottom:3px;min-height:38px}}
 
 h1{font-size:clamp(2.5rem,13vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
 
@@ -181,7 +181,12 @@ footer .msg{color:var(--text);margin-top:8px;font-size:16px}
   .mcell{min-height:78px;padding:8px}
   .month-title{margin:32px 0 14px}
   .weekhead{margin-top:32px;padding:12px 14px}
-  .dayrow{padding:18px 14px;gap:12px}
+  .colhead,.dayrow{grid-template-columns:62px 46px 1fr;gap:10px}
+  .colhead>div:nth-child(3){text-align:right}
+  .colhead>div:nth-child(4){display:none}
+  .dayrow{padding:18px 14px}
+  .rowchev{display:none}
+  .dayrow .freeranges,.dayrow .act{font-size:14px;white-space:nowrap}
   .dayrow .act{margin-top:12px}
   .squares{margin-top:14px}
   footer{margin-top:52px;padding-top:20px}
