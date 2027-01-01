@@ -5,180 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike's Availability</title>
 <style>
-:root{--black:#111;--white:#fff;--yellow:#ffd400}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Helvetica,Arial,sans-serif;background:#000;color:var(--white);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
-button{color:var(--white);font:inherit;font-weight:800;background:#000;border:none;-webkit-appearance:none;appearance:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.wrap{max-width:880px;margin:0 auto;padding:24px 20px 56px}
+:root{
+  color-scheme:dark;
+  --bg:#111110; --surface:#1c1c1a; --text:#f2f2ee; --dim:#a8a8a2;
+  --border:#f2f2ee; --accent:#ffd400; --on-accent:#141414;
+  --free:#4ade80; --busy:#3a3a37; --black:#141414; --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{background:var(--bg)}
+body{
+  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;
+  font-size:16px;line-height:1.45;
+}
+button{
+  color:inherit;font:inherit;background:none;border:none;cursor:pointer;
+  -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+}
+.tnum{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.hatch{background-image:repeating-linear-gradient(45deg,transparent 0,transparent 6px,rgba(242,242,238,.07) 6px,rgba(242,242,238,.07) 8px)}
+.wrap{max-width:48rem;margin:0 auto;padding:20px 16px 48px}
+@media(min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
 
-/* Header */
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:6px solid var(--white);padding-bottom:18px}
-h1{font-size:clamp(38px,8vw,64px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;font-weight:900}
-.sub{margin-top:10px;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.headright{flex:none;text-align:right}
-#refresh{width:44px;height:44px;border:2px solid var(--white);background:#000;color:var(--white);font-size:20px;line-height:1}
-#refresh:active{background:var(--yellow);color:var(--black)}
-#updated{font-size:14px;margin-top:8px;font-weight:700;white-space:nowrap}
+/* signage strip */
+.signage{display:flex;border:3px solid var(--border);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.signage .cell{padding:10px 14px;display:flex;align-items:center}
+.signage .mike{background:var(--black);color:var(--white)}
+.signage .freedays{border-left:3px solid var(--border)}
+.signage .hkt{border-left:3px solid var(--border);color:var(--dim);display:none}
+@media(min-width:640px){.signage .hkt{display:flex}}
+.signage .spacer{flex:1}
+#refresh{border-left:3px solid var(--border);padding:10px 14px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
+#refresh:hover{background:var(--accent);color:var(--on-accent)}
 
-/* Best day */
-.best{background:var(--yellow);color:var(--black);border:3px solid var(--yellow);padding:20px;margin-top:24px;cursor:pointer;display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center}
-.best .label{font-size:13px;font-weight:900;letter-spacing:.18em}
-.best .date{font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1.05;text-transform:uppercase;margin-top:4px}
-.best .side{border-left:3px solid var(--black);padding-left:16px}
-.best .reason{font-size:17px;font-weight:800}
-.best .tap{font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{border:2px solid var(--black);background:var(--white);color:var(--black);padding:4px 10px;font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,13vw,4.5rem);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;margin:22px 0 26px}
 
-/* Filter bar */
-.filterbar{display:flex;align-items:stretch}
-#filterBtn{flex:1;display:flex;align-items:center;gap:10px;background:#000;color:var(--white);border:3px solid var(--white);border-top:none;padding:0 16px;min-height:54px;font-weight:900;letter-spacing:.14em;font-size:16px;text-align:left}
-#filterBtn svg{width:20px;height:20px;flex:none}
-#filterBtn .badge{background:var(--yellow);color:var(--black);padding:3px 9px;font-size:13px;letter-spacing:.06em}
-#filterBtn .chev{margin-left:auto;font-size:20px;font-weight:900;transition:transform .15s}
+/* best day + filters group */
+.bestgroup{border:3px solid var(--border)}
+.best-head{background:var(--accent);color:var(--on-accent);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.best-head .count{letter-spacing:.08em}
+.best-body{background:var(--surface);padding:20px 16px;cursor:pointer}
+.best-flex{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.best-num{font-size:clamp(4.5rem,18vw,8rem);font-weight:900;line-height:.9}
+.best-meta{padding-bottom:8px}
+.best-month{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;text-transform:uppercase;line-height:1}
+.best-when{color:var(--dim);font-weight:700;margin-top:6px;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.best-reason{font-weight:800;margin-top:14px;font-size:17px}
+.pickedby{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pickedby .pb-label{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.chip{border:2px solid var(--border);padding:3px 9px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.best-none{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:900;text-transform:uppercase;line-height:1.05}
+
+.filterbar{display:flex;border-top:3px solid var(--border)}
+#filterBtn{flex:1;display:flex;align-items:center;gap:10px;background:var(--white);color:var(--black);padding:13px 16px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-align:left;min-height:48px}
+#filterBtn svg{width:18px;height:18px;flex:none}
+#filterBtn .badge{background:var(--black);color:var(--white);padding:2px 8px;font-size:12px;letter-spacing:.06em}
+#filterBtn .chev{margin-left:auto;transition:transform .15s}
 #filterBtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-#clearBtn{display:none;background:var(--yellow);color:var(--black);border:3px solid var(--white);border-top:none;border-left:none;padding:0 20px;min-height:54px;font-weight:900;font-size:16px}
-#filters{display:none;border:3px solid var(--white);border-top:none;padding:18px;background:#000}
+#clearBtn{display:none;background:var(--black);color:var(--white);border-left:3px solid var(--border);padding:0 18px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;min-height:48px}
+#filters{display:none;border-top:3px solid var(--border);background:var(--surface);padding:18px 16px}
 #filters.open{display:block}
 .fgroup{margin-bottom:18px}.fgroup:last-child{margin-bottom:0}
-.fgroup h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.fgroup h3{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-button.opt{background:#000;color:var(--white);border:2px solid var(--white);padding:10px 16px;font-weight:800;font-size:16px;min-height:46px}
-button.opt.on{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+button.opt{background:var(--white);color:var(--black);border:2px solid var(--white);padding:10px 16px;font-weight:800;min-height:44px}
+button.opt.on{background:var(--black);color:var(--white);border-color:var(--white)}
 
-/* View toggle + nav */
-.viewrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
-.toggle{display:flex}
-.toggle button{background:#000;color:var(--white);border:2px solid var(--white);padding:0 24px;min-height:48px;font-weight:900;letter-spacing:.1em;font-size:16px}
-.toggle button+button{border-left:none}
-.toggle button.on{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
-.nav{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px}
-.nav button{width:46px;height:46px;background:#000;color:var(--white);border:2px solid var(--white);font-size:19px;line-height:1}
-.nav button:active{background:var(--yellow);color:var(--black)}
-#rangeLabel{min-width:118px;text-align:center}
+/* week / month switch */
+.viewswitch{display:flex;border:3px solid var(--border);margin-top:26px}
+.viewswitch button{flex:1;background:var(--white);color:var(--black);padding:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;min-height:48px}
+.viewswitch button+button{border-left:3px solid var(--border)}
+.viewswitch button.on{background:var(--black);color:var(--white)}
+.hint{color:var(--dim);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 18px}
 
-/* Week strip + month grid */
-.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.cell{position:relative;border:2px solid var(--white);background:#161616;color:var(--white);padding:9px 8px 12px;cursor:pointer;overflow:hidden;min-height:124px;display:flex;flex-direction:column}
-.cell.partly{background:#161616}
-.cell.free{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
-.cell.full{background:#262626;color:#d8d8d8;border-color:#555}
-.cell.out{opacity:.3;cursor:default}
-.cell.dim{opacity:.32}
-.cell .cdow{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.cell .cnum{font-size:27px;font-weight:900;line-height:1.05}
-.cell .cstat{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-top:5px}
-.cell .chint{font-size:12px;font-weight:700;line-height:1.3;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-.cell .cbest{margin-top:auto;align-self:flex-start;background:var(--black);color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:.1em;padding:3px 7px}
-.cell.full .cbest{background:var(--yellow);color:var(--black)}
-.cell .fillbar{position:absolute;left:0;right:0;bottom:0;height:8px;background:#333;border-top:2px solid var(--white)}
-.cell .fillbar i{display:block;height:100%;background:var(--yellow)}
-.mhead{font-size:12px;font-weight:900;letter-spacing:.12em;text-align:center;padding:2px 0 6px;text-transform:uppercase}
-.month .cell{min-height:104px}
-
-/* Days list */
-h2.section{font-size:15px;letter-spacing:.18em;text-transform:uppercase;margin:36px 0 12px;border-bottom:3px solid var(--white);padding-bottom:8px}
-.dayrow{border:2px solid var(--white);padding:15px 16px;margin-bottom:9px;cursor:pointer;background:#161616;color:var(--white)}
-.dayrow.partly{background:#161616}
-.dayrow.free{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
-.dayrow.full{background:#262626;color:#e8e8e8;border-color:#555}
-.dayrow .top{display:flex;align-items:center;gap:16px}
-.dayrow .when{flex:none;width:96px}
-.dayrow .dow{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-.dayrow .dnum{font-size:27px;font-weight:900;line-height:1.05}
-.dayrow .mid{flex:1;min-width:0}
-.dayrow .status{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
-.dayrow .act{font-size:15px;margin-top:3px;font-weight:600}
-.dayrow .note{font-size:14px;margin-top:3px;font-weight:700}
-.best-tag{flex:none;background:var(--black);color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:.12em;padding:5px 9px;white-space:nowrap}
-.dayrow.full .best-tag{background:var(--yellow);color:var(--black)}
-.squares{display:flex;gap:3px;margin-top:13px;width:100%}
-.sq{flex:1 1 0;aspect-ratio:1;max-height:20px;border:2px solid var(--white);background:#000}
-.sq.busy{background:var(--white)}
-.sq.act-sq{background:var(--yellow)}
-.sqhours{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-top:5px}
-.empty{border:3px solid var(--white);padding:30px 20px;text-align:center;font-weight:900;font-size:18px}
-footer{margin-top:44px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-
-/* Detail sheet */
-#detail{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;overflow:auto}
-#detail.open{display:block}
-.sheet{background:#111;color:var(--white);max-width:660px;margin:36px auto;padding:26px;border:3px solid var(--white)}
-.sheet h2{font-size:34px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;padding-right:52px}
-.sheet .close{float:right;width:46px;height:46px;background:#000;color:var(--white);border:2px solid var(--white);font-size:18px;line-height:1}
-.sheet .dstatus{font-size:17px;font-weight:900;text-transform:uppercase;margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.timeline{margin-top:20px;border-top:2px solid var(--white)}
-.trow{display:grid;grid-template-columns:56px 1fr;border-bottom:1px solid #333}
-.trow .hr{font-size:13px;font-weight:900;padding-top:5px}
-.trow .slot{position:relative}
-.block{position:absolute;left:0;right:0;padding:6px 10px;font-size:15px;font-weight:800;border:2px solid var(--black);overflow:hidden}
-.block.busy{background:var(--white);color:var(--black);border-color:var(--white)}
-.block.activity{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
-.block .loc{font-weight:600;font-size:14px}
-.freelist{margin-top:18px;font-size:16px;font-weight:800}
-.freelist div{padding:8px 0;border-bottom:1px solid #333}
-
-@media(max-width:640px){
-  .wrap{padding:20px 14px 48px}
-  .best{grid-template-columns:1fr;gap:14px;padding:18px}
-  .best .side{border-left:none;border-top:3px solid var(--black);padding:14px 0 0}
-  .cell{min-height:104px;padding:7px 5px 11px}
-  .month .cell{min-height:88px}
-  .cell .cnum{font-size:21px}
-  .cell .cdow{font-size:10px;letter-spacing:.06em}
-  .cell .cstat{font-size:10px;letter-spacing:.02em}
-  .cell .chint{font-size:10px;-webkit-line-clamp:4}
-  .cell .cbest{font-size:9px;padding:2px 5px}
-  .dayrow .when{width:78px}
-  .dayrow .dnum{font-size:23px}
-  .dayrow .top{gap:12px}
-  .sheet{margin:14px;padding:20px}
-  #rangeLabel{min-width:104px;font-size:15px}
+/* week list */
+.weekhead{background:var(--black);color:var(--white);border:3px solid var(--border);border-bottom:none;padding:9px 14px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin-top:22px}
+.weekhead:first-child{margin-top:0}
+.colhead{display:grid;grid-template-columns:44px 76px 52px 1fr auto;gap:12px;border:3px solid var(--border);border-bottom:2px solid var(--border);padding:7px 14px;font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;background:var(--surface)}
+.dayrow{display:grid;grid-template-columns:44px 76px 52px 1fr auto;gap:12px;border:3px solid var(--border);border-top:none;padding:14px;background:var(--surface);cursor:pointer;align-items:start}
+.dayrow.free{background:var(--accent);color:var(--on-accent)}
+.dayrow.full{color:var(--dim)}
+.dayrow .no{font-weight:900;color:var(--dim)}
+.dayrow.free .no{color:var(--on-accent)}
+.dayrow .date{font-weight:900;text-transform:uppercase;line-height:1.2}
+.dayrow .dow{font-weight:900;text-transform:uppercase;color:var(--dim)}
+.dayrow.free .dow{color:var(--on-accent)}
+.dayrow .status{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:17px}
+.dayrow .freeranges{font-weight:800;margin-top:2px}
+.dayrow .freeranges .dot{color:var(--free)}
+.dayrow .act{margin-top:8px;font-size:15px}
+.dayrow .act .act-title{font-weight:800}
+.dayrow .act .act-loc{color:var(--dim);font-size:14px}
+.dayrow.free .act .act-loc{color:var(--on-accent)}
+.dayrow .note{margin-top:6px;font-size:14px;font-weight:700}
+.pill{border:2px solid var(--border);padding:3px 10px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.pill.free{background:var(--black);color:var(--accent);border-color:var(--black)}
+.pill.partly{color:var(--free);border-color:var(--free)}
+.pill.full{color:var(--dim);border-color:var(--dim)}
+.squares{display:flex;gap:2px;margin-top:10px}
+.sq{flex:1;height:14px;border:1.5px solid var(--dim);background:transparent}
+.sq.busy{background:var(--busy);border-color:var(--busy)}
+.sq.act-sq{background:var(--accent);border-color:var(--accent)}
+.sq-hours{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;font-weight:800;margin-top:4px}
+@media(max-width:560px){
+  .colhead,.dayrow{grid-template-columns:30px 58px 40px 1fr;gap:8px;padding:12px 10px}
+  .colhead .ch-status{display:none}
+  .dayrow .pill{grid-column:4;justify-self:start;margin-top:8px}
 }
+
+/* month view */
+.monthnav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.monthnav button{width:44px;height:44px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;font-weight:900}
+.monthnav button:hover{background:var(--accent);color:var(--on-accent)}
+.monthnav .mlabel{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.month-title{font-size:22px;font-weight:900;text-transform:uppercase;margin:24px 0 10px}
+.month-title:first-of-type{margin-top:0}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.mhead{font-size:11px;font-weight:900;letter-spacing:.12em;text-align:center;padding:4px 0;color:var(--dim);text-transform:uppercase}
+.mcell{position:relative;border:2px solid var(--border);min-height:82px;padding:7px;cursor:pointer;overflow:hidden;background:var(--surface)}
+.mcell.out{opacity:.3;cursor:default}
+.mcell.free{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.mcell.full{color:var(--dim)}
+.mcell.dim{opacity:.3}
+.mcell .inset{position:absolute;left:0;right:0;bottom:0;background:var(--accent);opacity:.28}
+.mcell .inner{position:relative;z-index:1}
+.mcell .n{font-size:19px;font-weight:900}
+.mcell .hint2{font-size:11px;font-weight:800;margin-top:3px;line-height:1.3}
+.mcell .glyph{display:flex;gap:2px;margin-top:5px}
+.mcell .glyph span{width:9px;height:9px;border:1.5px solid var(--dim)}
+.mcell .glyph span.on{background:var(--accent);border-color:var(--accent)}
+.mcell .mbest{display:inline-block;background:var(--black);color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.1em;padding:2px 6px;margin-top:5px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.legend .sw{display:inline-block;width:14px;height:14px;border:2px solid var(--border);vertical-align:-2px;margin-right:6px}
+.legend .sw.free{background:var(--accent);border-color:var(--accent)}
+.legend .sw.partly{background:var(--surface)}
+.legend .sw.full{background:var(--bg)}
+@media(max-width:560px){.mcell{min-height:66px;padding:5px}.mcell .n{font-size:16px}.mcell .hint2{font-size:9px}}
+
+.empty{border:3px solid var(--border);padding:28px;text-align:center;font-weight:900;font-size:18px;background:var(--surface)}
+footer{margin-top:40px;border-top:3px solid var(--border);padding-top:16px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+footer .stale{color:var(--accent)}
+footer .msg{color:var(--text);margin-top:8px;font-size:15px}
+
+/* day detail dialog */
+#detail{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10;overflow:auto}
+#detail.open{display:block}
+.sheet{background:var(--surface);max-width:42rem;margin:32px auto;border:3px solid var(--border);padding:24px 20px}
+.sheet .d-date{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.sheet h2{font-size:clamp(2rem,8vw,3rem);font-weight:900;text-transform:uppercase;line-height:1;margin-top:6px}
+.sheet .d-status{font-size:22px;font-weight:900;text-transform:uppercase;margin-top:12px}
+.sheet .d-status.free{color:var(--accent)}
+.sheet .d-explain{color:var(--dim);margin-top:6px;font-size:16px}
+.timeline{position:relative;height:44px;border:3px solid var(--border);margin-top:22px;background:var(--bg)}
+.timeline .seg{position:absolute;top:0;bottom:0}
+.timeline .seg.busy{background:var(--black)}
+.timeline .seg.activity{background:var(--accent)}
+.ticks{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;font-weight:800;margin-top:5px}
+.d-full{font-weight:900;margin-top:16px;text-transform:uppercase;letter-spacing:.06em}
+.d-section{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:22px 0 8px}
+.d-free div{padding:7px 0;border-bottom:2px solid var(--busy);font-weight:800}
+.d-free .dot{color:var(--free)}
+.act-card{border:3px solid var(--accent);padding:14px;margin-bottom:10px}
+.act-card .ac-title{font-weight:900;font-size:17px}
+.act-card .ac-when{font-weight:800;color:var(--accent);margin-top:2px}
+.act-card .ac-loc{color:var(--dim);margin-top:2px;font-size:15px}
+.d-busy div{padding:7px 0;border-bottom:2px solid var(--busy);font-weight:700;color:var(--dim)}
+#backBtn{width:100%;background:var(--black);color:var(--white);border:3px solid var(--border);padding:15px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-top:26px;min-height:52px}
+@media(max-width:640px){.sheet{margin:14px;padding:20px 16px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div>
-    <h1>Mike's<br>Availability</h1>
-    <div class="sub">10:00 – 21:00 · Hong Kong</div>
-  </div>
-  <div class="headright">
-    <button id="refresh" title="Refresh" aria-label="Refresh">&#8635;</button>
-    <div id="updated"></div>
-  </div>
+
+<header class="signage">
+  <div class="cell mike">Mike</div>
+  <div class="cell freedays">Free Days</div>
+  <div class="cell hkt">HKT 10:00–21:00</div>
+  <div class="spacer"></div>
+  <button id="refresh" aria-label="Refresh">Refresh</button>
 </header>
 
-<section class="best" id="best" hidden></section>
-<div class="filterbar">
-  <button id="filterBtn" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" stroke-linejoin="round"/></svg>
-    <span>FILTER DAYS</span><span class="badge" id="badge" hidden></span>
-    <span class="chev" aria-hidden="true">&#9662;</span>
-  </button>
-  <button id="clearBtn">Clear</button>
-</div>
-<section id="filters" aria-label="Filters"></section>
+<h1>Mike's<br>Availability</h1>
 
-<div class="viewrow">
-  <div class="toggle" role="tablist">
-    <button id="viewWeek" class="on">WEEK</button><button id="viewMonth">MONTH</button>
+<section class="bestgroup">
+  <div class="best-head"><span>Best Day</span><span class="count tnum" id="bestCount"></span></div>
+  <div class="best-body" id="best"></div>
+  <div class="filterbar">
+    <button id="filterBtn" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" stroke-linejoin="round"/></svg>
+      <span>Filter Days</span><span class="badge" id="badge" hidden></span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <button id="clearBtn">Clear</button>
   </div>
-  <div class="nav">
-    <button id="prev" aria-label="Previous">&#8592;</button>
-    <span id="rangeLabel"></span>
-    <button id="next" aria-label="Next">&#8594;</button>
-  </div>
+  <section id="filters" aria-label="Filters"></section>
+</section>
+
+<div class="viewswitch" role="tablist">
+  <button id="viewWeek" class="on">Week</button><button id="viewMonth">Month</button>
 </div>
+<div class="hint">Tap a day for details</div>
 <main id="main"></main>
 
-<h2 class="section">Days</h2>
-<div id="daylist"></div>
-
-<footer>Message Mike yourself to arrange a day.</footer>
+<footer id="footer"></footer>
 </div>
 
 <div id="detail" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
@@ -188,32 +217,41 @@ footer{margin-top:44px;font-size:14px;font-weight:800;letter-spacing:.08em;text-
 const HKT = 8*3600*1000, WIN_START = 10, WIN_END = 21, CUTOFF = "2027-01-07";
 const DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-let DATA = null, DAYS = [], view = "week", cursor = null, bestKey = null;
-const filters = {freeTime:"any", parts:new Set(), weekend:false, activity:false};
+let DATA = null, DAYS = [], view = "week", bestKey = null, monthOffset = 0;
+const filters = {types:new Set(), parts:new Set(), hours:"any"};
 
-function hktDate(ms){ const d = new Date(ms + HKT); return {y:d.getUTCFullYear(), m:d.getUTCMonth(), d:d.getUTCDate(), dow:d.getUTCDay()}; }
+function hktParts(ms){ const d = new Date(ms + HKT); return {y:d.getUTCFullYear(), m:d.getUTCMonth(), d:d.getUTCDate(), dow:d.getUTCDay()}; }
 function keyOf(y,m,d){ return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
 function dayStartMs(y,m,d){ return Date.UTC(y,m,d) - HKT; }
 function fmtTime(ms){ const d = new Date(ms + HKT); return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0"); }
 function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function pad2(n){ return String(n).padStart(2,"0"); }
 
 function buildDays(){
   const now = Date.now(), asOf = Date.parse(DATA.asOf) || now;
-  let startMs = dayStartMs(...Object.values(hktDate(now)).slice(0,3));
-  const lastData = Math.max(...DATA.busy.map(b=>Date.parse(b.end)), ...DATA.publicActivities.map(a=>Date.parse(a.end)), asOf);
-  if (lastData < startMs) startMs = dayStartMs(...Object.values(hktDate(asOf)).slice(0,3));
-  const total = Math.floor((lastData - 1 - startMs)/86400000) + 1;
+  const actsAll = DATA.publicActivities.filter(a => a.certainty !== "maybe");
+  let startMs = dayStartMs(hktParts(now).y, hktParts(now).m, hktParts(now).d);
+  const lastData = Math.max(asOf,
+    ...DATA.busy.map(b=>Date.parse(b.end)),
+    ...actsAll.map(a=>Date.parse(a.end)));
+  if (lastData <= startMs) startMs = dayStartMs(hktParts(asOf).y, hktParts(asOf).m, hktParts(asOf).d);
+  const total = Math.max(14, Math.floor((lastData - 1 - startMs)/86400000) + 1);
   DAYS = [];
   for (let i=0;i<total;i++){
-    const base = startMs + i*86400000, {y,m,d,dow} = hktDate(base), key = keyOf(y,m,d);
+    const base = startMs + i*86400000, p = hktParts(base), key = keyOf(p.y,p.m,p.d);
     const w0 = base + WIN_START*3600000, w1 = base + WIN_END*3600000;
-    let busy = DATA.busy.map(b=>[Math.max(Date.parse(b.start),w0), Math.min(Date.parse(b.end),w1)])
+    const clipped = DATA.busy
+      .map(b=>[Math.max(Date.parse(b.start),w0), Math.min(Date.parse(b.end),w1)])
       .filter(([s,e])=>e>s).sort((a,b)=>a[0]-b[0]);
     const merged = [];
-    for (const [s,e] of busy){ if (merged.length && s<=merged[merged.length-1][1]) merged[merged.length-1][1]=Math.max(merged[merged.length-1][1],e); else merged.push([s,e]); }
-    /* Unconfirmed activities never show and never block time. */
-    const acts = DATA.publicActivities.filter(a=>a.certainty!=="maybe" && Date.parse(a.end)>base && Date.parse(a.start)<base+86400000)
-      .map(a=>({...a, s:Date.parse(a.start), e:Date.parse(a.end)})).sort((a,b)=>a.s-b.s);
+    for (const [s,e] of clipped){
+      if (merged.length && s<=merged[merged.length-1][1]) merged[merged.length-1][1]=Math.max(merged[merged.length-1][1],e);
+      else merged.push([s,e]);
+    }
+    const acts = actsAll
+      .filter(a=>Date.parse(a.end)>base && Date.parse(a.start)<base+86400000)
+      .map(a=>({...a, s:Date.parse(a.start), e:Date.parse(a.end)}))
+      .sort((a,b)=>a.s-b.s);
     const freeBlocks = []; let cur = w0;
     for (const [s,e] of merged){ if (s>cur) freeBlocks.push([cur,s]); cur = Math.max(cur,e); }
     if (cur<w1) freeBlocks.push([cur,w1]);
@@ -221,41 +259,40 @@ function buildDays(){
     const longest = freeBlocks.reduce((t,[s,e])=>Math.max(t,(e-s)/3600000),0);
     let status = busyMs===0 ? "free" : (longest===0 ? "full" : "partly");
     if (key < CUTOFF) status = "full";
-    DAYS.push({key,y,m,d,dow,base,w0,w1,merged,acts,freeBlocks,longest,status,
+    DAYS.push({key,y:p.y,m:p.m,d:p.d,dow:p.dow,base,w0,w1,merged,acts,freeBlocks,longest,status,
       fullness: status==="full" ? 1 : busyMs/((WIN_END-WIN_START)*3600000), idx:i});
   }
-  if (!cursor) cursor = DAYS[0].base;
 }
 
 function matches(day){
-  if (filters.freeTime==="2h" && day.longest<2) return false;
-  if (filters.freeTime==="4h" && day.longest<4) return false;
-  if (filters.freeTime==="allday" && day.status!=="free") return false;
-  if (filters.weekend && day.dow!==0 && day.dow!==6) return false;
-  if (filters.activity && !day.acts.length) return false;
+  if (filters.types.has("weekend") && day.dow!==0 && day.dow!==6) return false;
+  if (filters.types.has("activity") && !day.acts.length) return false;
+  if (filters.hours==="2h" && day.longest<2) return false;
+  if (filters.hours==="4h" && day.longest<4) return false;
+  if (filters.hours==="allday" && day.status!=="free") return false;
   if (filters.parts.size){
     const spans = {morning:[10,12],afternoon:[12,17],evening:[17,21]};
-    const ok = [...filters.parts].some(p=>{
-      const [a,b] = spans[p], s = day.base+a*3600000, e = day.base+b*3600000;
+    const ok = [...filters.parts].some(part=>{
+      const [a,b] = spans[part], s = day.base+a*3600000, e = day.base+b*3600000;
       return day.freeBlocks.some(([fs,fe])=>Math.min(fe,e)-Math.max(fs,s) >= 3600000);
     });
     if (!ok) return false;
   }
   return true;
 }
-function activeCount(){ return (filters.freeTime!=="any"?1:0)+filters.parts.size+(filters.weekend?1:0)+(filters.activity?1:0); }
-function activeChips(){
+function activeCount(){ return filters.types.size + filters.parts.size + (filters.hours!=="any"?1:0); }
+function filterChips(){
   const c = [];
-  if (filters.freeTime!=="any") c.push({"2h":"2h+ free","4h":"4h+ free","allday":"Free all day"}[filters.freeTime]);
-  for (const p of filters.parts) c.push(p);
-  if (filters.weekend) c.push("Weekend");
-  if (filters.activity) c.push("Activity");
+  if (filters.types.has("weekend")) c.push("Weekend");
+  if (filters.types.has("activity")) c.push("Has activity");
+  for (const p of ["morning","afternoon","evening"]) if (filters.parts.has(p)) c.push(p);
+  if (filters.hours!=="any") c.push({"2h":"2h+ free","4h":"4h+ free","allday":"Free all day"}[filters.hours]);
   return c;
 }
 
 function pickBest(){
-  const todayKey = keyOf(...Object.values(hktDate(Date.now())).slice(0,3));
-  let best = null, bestScore = -Infinity, reason = "";
+  const t = hktParts(Date.now()), todayKey = keyOf(t.y,t.m,t.d);
+  let best = null, bestScore = -Infinity;
   for (const day of DAYS){
     if (day.key<=todayKey || day.key<CUTOFF || day.status==="full" || !matches(day)) continue;
     if (day.status!=="free" && day.longest<3) continue;
@@ -264,13 +301,29 @@ function pickBest(){
     let score = (day.status==="free"?1000:day.longest*10) - day.idx*2;
     if (day.dow===0||day.dow===6) score += 15;
     if (day.acts.length) score -= 20;
-    if (score>bestScore){ bestScore=score; best=day;
-      reason = day.status==="free" ? "Free all day, 10:00–21:00"
-        : "Longest free stretch: "+day.longest.toFixed(day.longest%1?1:0)+" hours"; }
+    if (score>bestScore){ bestScore=score; best=day; }
   }
-  return {best, reason};
+  return best;
+}
+function bestReason(day){
+  return day.status==="free" ? "Free all day, 10:00–21:00"
+    : "Longest free stretch: "+day.longest.toFixed(day.longest%1?1:0)+" hours";
+}
+function pickedBy(day){
+  const c = [day.status==="free" ? "Free all day" : "Longest free stretch", "Soonest"];
+  if (day.dow===0||day.dow===6) c.push("Weekend");
+  return c.concat(filterChips());
 }
 
+function statusText(day){
+  if (day.status==="free") return "Free all day";
+  if (day.status==="full") return "Not free";
+  return "Partly free";
+}
+function pill(day){
+  const label = day.status==="free" ? "Free" : day.status==="partly" ? "Partly" : "Not free";
+  return '<span class="pill '+day.status+'">'+label+"</span>";
+}
 function squares(day){
   if (day.status!=="partly") return "";
   let out = '<div class="squares" aria-hidden="true">';
@@ -280,64 +333,47 @@ function squares(day){
     const busy = day.merged.some(([bs,be])=>bs<e && be>s);
     out += '<span class="sq'+(act?" act-sq":busy?" busy":"")+'"></span>';
   }
-  return out+'</div><div class="sqhours"><span>10:00</span><span>21:00</span></div>';
+  return out+'</div><div class="sq-hours tnum"><span>10:00</span><span>21:00</span></div>';
 }
-function actLine(day){
-  return day.acts.map(a=>'<div class="act">'+fmtTime(a.s)+"–"+fmtTime(a.e)+" · "+esc(a.title)+"</div>").join("");
-}
-function statusText(day){
-  if (day.status==="free") return "Free all day";
-  if (day.status==="full") return "Not free";
-  const b = day.freeBlocks.slice().sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];
-  return "Partly free · "+fmtTime(b[0])+"–"+fmtTime(b[1])+" open";
-}
-function dayRow(day){
-  const note = day.key<CUTOFF ? '<div class="note">Not taking plans before 7 Jan</div>' : "";
-  return '<article class="dayrow '+day.status+'" data-key="'+day.key+'" tabindex="0">'
-    +'<div class="top"><div class="when"><div class="dow">'+DOW[day.dow].slice(0,3)+'</div><div class="dnum">'+day.d+" "+MON[day.m].slice(0,3)+'</div></div>'
-    +'<div class="mid"><div class="status">'+statusText(day)+"</div>"+actLine(day)+note+"</div>"
-    +(day.key===bestKey?'<span class="best-tag">BEST DAY</span>':"")
-    +"</div>"+squares(day)+"</article>";
-}
-function cell(day, extra){
-  const stat = day.status==="free" ? "Free" : day.status==="full" ? "Not free" : "Partly";
-  const hint = day.acts.length ? fmtTime(day.acts[0].s)+" "+esc(day.acts[0].title) : "";
-  return '<div class="cell '+day.status+(matches(day)?"":" dim")+(extra||"")+'" data-key="'+day.key+'" tabindex="0">'
-    +'<div class="cdow">'+DOW[day.dow].slice(0,3)+'</div><div class="cnum">'+day.d+"</div>"
-    +'<div class="cstat">'+stat+"</div>"
-    +(hint?'<div class="chint">'+hint+"</div>":"")
-    +(day.key===bestKey?'<span class="cbest">BEST</span>':"")
-    +(day.status==="partly"?'<div class="fillbar"><i style="width:'+Math.round(day.fullness*100)+'%"></i></div>':"")
-    +"</div>";
+function actHtml(day){
+  return day.acts.map(a=>'<div class="act"><span class="act-title">'+esc(a.title)+'</span> '
+    +'<span class="tnum">'+fmtTime(a.s)+"–"+fmtTime(a.e)+"</span>"
+    +(a.location?'<div class="act-loc">'+esc(a.location)+"</div>":"")+"</div>").join("");
 }
 
 function renderBest(){
-  const {best, reason} = pickBest();
+  const best = pickBest();
   bestKey = best ? best.key : null;
+  const fortnight = DAYS.slice(0,14);
+  const n = activeCount();
+  document.getElementById("bestCount").textContent = n
+    ? fortnight.filter(matches).length+"/14 days match"
+    : fortnight.filter(d=>d.status==="free").length+"/14 days free";
   const el = document.getElementById("best");
-  const chips = activeChips();
-  const chipHtml = '<div class="chips">'+(chips.length?chips.map(c=>'<span class="chip">'+esc(c)+"</span>").join("")
-    :'<span class="chip">No filters</span>')+"</div>";
-  el.hidden = false;
   if (!best){
-    el.innerHTML = '<div><div class="label">BEST DAY</div><div class="date">No day matches</div></div>'
-      +'<div class="side"><div class="reason">Try clearing a filter.</div>'+chipHtml+"</div>";
+    el.innerHTML = '<div class="best-none">No day matches</div>'
+      +'<div class="pickedby"><span class="pb-label">Picked by</span>'
+      +filterChips().map(c=>'<span class="chip">'+esc(c)+"</span>").join("")+"</div>";
     el.onclick = null; return;
   }
-  el.innerHTML = '<div><div class="label">BEST DAY</div><div class="date">'+DOW[best.dow]+"<br>"+best.d+" "+MON[best.m]+"</div></div>"
-    +'<div class="side"><div class="reason">'+esc(reason)+"</div>"+chipHtml
-    +'<div class="tap">Tap for details &#8594;</div></div>';
+  el.innerHTML = '<div class="best-flex">'
+    +'<div class="best-num tnum">'+pad2(best.d)+"</div>"
+    +'<div class="best-meta"><div class="best-month">'+MON[best.m]+" "+best.y+"</div>"
+    +'<div class="best-when">'+DOW[best.dow]+' · <span class="tnum">10:00–21:00</span></div></div></div>'
+    +'<div class="best-reason">'+esc(bestReason(best))+"</div>"
+    +'<div class="pickedby"><span class="pb-label">Picked by</span>'
+    +pickedBy(best).map(c=>'<span class="chip">'+esc(c)+"</span>").join("")+"</div>";
   el.onclick = ()=>openDetail(best.key);
 }
 
 function renderFilters(){
   const groups = [
-    {title:"Free time needed", opts:[["any","Any"],["2h","2h+"],["4h","4h+"],["allday","All day"]],
-     on:v=>filters.freeTime===v, click:v=>{filters.freeTime=v;}},
+    {title:"Day type", opts:[["weekend","Weekend"],["activity","Activity"]],
+     on:v=>filters.types.has(v), click:v=>{filters.types.has(v)?filters.types.delete(v):filters.types.add(v);}},
     {title:"Part of day", opts:[["morning","Morning"],["afternoon","Afternoon"],["evening","Evening"]],
      on:v=>filters.parts.has(v), click:v=>{filters.parts.has(v)?filters.parts.delete(v):filters.parts.add(v);}},
-    {title:"Day", opts:[["weekend","Weekend"],["activity","Activity"]],
-     on:v=>filters[v], click:v=>{filters[v]=!filters[v];}}
+    {title:"Free time needed", opts:[["any","Any"],["2h","2h+"],["4h","4h+"],["allday","All day"]],
+     on:v=>filters.hours===v, click:v=>{filters.hours=v;}}
   ];
   document.getElementById("filters").innerHTML = groups.map((g,gi)=>
     '<div class="fgroup"><h3>'+g.title+'</h3><div class="opts">'
@@ -351,40 +387,88 @@ function renderFilters(){
   document.getElementById("clearBtn").style.display = n? "block":"none";
 }
 
-function renderMain(){
-  const main = document.getElementById("main"), label = document.getElementById("rangeLabel");
-  document.getElementById("viewWeek").classList.toggle("on", view==="week");
-  document.getElementById("viewMonth").classList.toggle("on", view==="month");
-  if (view==="week"){
-    const start = Math.max(DAYS.findIndex(d=>d.base>=cursor),0);
-    const week = DAYS.slice(start, start+7);
-    label.textContent = week.length ? week[0].d+" "+MON[week[0].m].slice(0,3)+" – "+week[week.length-1].d+" "+MON[week[week.length-1].m].slice(0,3) : "";
-    main.innerHTML = week.length ? '<div class="strip">'+week.map(d=>cell(d)).join("")+"</div>"
-      : '<div class="empty">No days to show.</div>';
-  } else {
-    const {y,m} = hktDate(cursor);
-    label.textContent = MON[m]+" "+y;
-    const first = dayStartMs(y,m,1), lead = (hktDate(first).dow+6)%7;
-    const cells = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>'<div class="mhead">'+d+"</div>");
-    for (let i=0;i<42;i++){
-      const base = first + (i-lead)*86400000, cd = hktDate(base), key = keyOf(cd.y,cd.m,cd.d);
-      const day = DAYS.find(d=>d.key===key);
-      if (!day){ cells.push('<div class="cell out"><div class="cnum">'+cd.d+"</div></div>"); continue; }
-      cells.push(cell(day));
-    }
-    main.innerHTML = '<div class="strip month">'+cells.join("")+"</div>";
-  }
-  bindDays(main);
+function dayRow(day){
+  const freeRanges = day.status==="partly"
+    ? '<div class="freeranges"><span class="dot">&#9679;</span> Free '
+      + day.freeBlocks.map(([s,e])=>'<span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span>").join(", ")
+      + "</div>"
+    : "";
+  const note = day.key<CUTOFF ? '<div class="note">Not taking plans before 7 Jan</div>' : "";
+  return '<article class="dayrow '+day.status+(day.status==="full"?" hatch":"")+'" data-key="'+day.key+'" tabindex="0">'
+    +'<div class="no tnum">'+pad2(day.idx+1)+"</div>"
+    +'<div class="date"><span class="tnum">'+pad2(day.d)+"</span> "+MON[day.m].slice(0,3)+"</div>"
+    +'<div class="dow">'+DOW[day.dow].slice(0,3)+"</div>"
+    +'<div><div class="status">'+statusText(day)+"</div>"+freeRanges+actHtml(day)+note+squares(day)+"</div>"
+    +pill(day)
+    +"</article>";
 }
 
-function renderList(){
-  const list = DAYS.filter(matches).slice(0,21);
-  const el = document.getElementById("daylist");
-  el.innerHTML = list.length ? list.map(dayRow).join("") : '<div class="empty">No day matches these filters.</div>';
-  bindDays(el);
+function renderWeek(main){
+  const fortnight = DAYS.slice(0,14).filter(matches);
+  if (!fortnight.length){ main.innerHTML = '<div class="empty">No day matches these filters.</div>'; return; }
+  let html = "", currentWeek = null;
+  for (const day of fortnight){
+    const monday = day.base - ((day.dow+6)%7)*86400000;
+    if (monday !== currentWeek){
+      currentWeek = monday;
+      const mp = hktParts(monday);
+      html += '<div class="weekhead">Week of Monday <span class="tnum">'+pad2(mp.d)+"</span> "+MON[mp.m].slice(0,3)+"</div>"
+        +'<div class="colhead"><span>No.</span><span>Date</span><span>Day</span><span class="tnum">10:00–21:00</span><span class="ch-status">Status</span></div>';
+    }
+    html += dayRow(day);
+  }
+  main.innerHTML = html;
 }
-function bindDays(root){
-  root.querySelectorAll("[data-key]").forEach(el=>{
+
+function monthGrid(y,m){
+  const first = dayStartMs(y,m,1), lead = (hktParts(first).dow+6)%7;
+  let cells = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>'<div class="mhead">'+d+"</div>").join("");
+  for (let i=0;i<42;i++){
+    const base = first + (i-lead)*86400000, p = hktParts(base), key = keyOf(p.y,p.m,p.d);
+    const day = DAYS.find(d=>d.key===key);
+    if (!day || p.m!==m){
+      cells += '<div class="mcell out"><div class="inner"><div class="n tnum">'+p.d+"</div></div></div>";
+      continue;
+    }
+    const hint = day.acts.length ? '<span class="tnum">'+fmtTime(day.acts[0].s)+"</span> "+esc(day.acts[0].title)
+      : day.status==="free" ? "Free" : day.status==="full" ? "Not free" : "Partly free";
+    const glyph = day.status==="partly"
+      ? '<div class="glyph" aria-hidden="true">'
+        + Array.from({length:5},(_,g)=>'<span class="'+(g < Math.round(day.fullness*5) ? "on":"")+'"></span>').join("")
+        + "</div>"
+      : "";
+    cells += '<div class="mcell '+day.status+(day.status==="full"?" hatch":"")+(matches(day)?"":" dim")
+      +'" data-key="'+key+'" tabindex="0">'
+      +(day.status==="partly"?'<div class="inset" style="height:'+Math.round(day.fullness*100)+'%"></div>':"")
+      +'<div class="inner"><div class="n tnum">'+p.d+'</div><div class="hint2">'+hint+"</div>"+glyph
+      +(key===bestKey?'<span class="mbest">Best</span>':"")+"</div></div>";
+  }
+  return '<div class="month-title">'+MON[m]+" "+y+'</div><div class="month">'+cells+"</div>";
+}
+function renderMonth(main){
+  const t = hktParts(Date.now());
+  const base = new Date(Date.UTC(t.y, t.m + monthOffset, 1));
+  const y1 = base.getUTCFullYear(), m1 = base.getUTCMonth();
+  const next = new Date(Date.UTC(y1, m1 + 1, 1));
+  main.innerHTML = '<div class="monthnav">'
+    +'<button id="mPrev" aria-label="Previous month">&#8592;</button>'
+    +'<span class="mlabel">'+MON[m1]+" "+y1+" – "+MON[next.getUTCMonth()]+" "+next.getUTCFullYear()+"</span>"
+    +'<button id="mNext" aria-label="Next month">&#8594;</button></div>'
+    + monthGrid(y1,m1) + monthGrid(next.getUTCFullYear(), next.getUTCMonth())
+    + '<div class="legend">'
+    + '<span><span class="sw free"></span>Free</span>'
+    + '<span><span class="sw partly"></span>Partly free</span>'
+    + '<span><span class="sw full hatch"></span>Not free</span></div>';
+  document.getElementById("mPrev").onclick = ()=>{ monthOffset--; renderMain(); };
+  document.getElementById("mNext").onclick = ()=>{ monthOffset++; renderMain(); };
+}
+
+function renderMain(){
+  const main = document.getElementById("main");
+  document.getElementById("viewWeek").classList.toggle("on", view==="week");
+  document.getElementById("viewMonth").classList.toggle("on", view==="month");
+  if (view==="week") renderWeek(main); else renderMonth(main);
+  main.querySelectorAll("[data-key]").forEach(el=>{
     el.onclick = ()=>openDetail(el.dataset.key);
     el.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openDetail(el.dataset.key);} };
   });
@@ -392,50 +476,61 @@ function bindDays(root){
 
 function openDetail(key){
   const day = DAYS.find(d=>d.key===key); if(!day) return;
-  const pxPerHour = 54;
-  let blocks = "";
+  const span = day.w1 - day.w0;
+  let segs = "";
   for (const [s,e] of day.merged){
     const covered = day.acts.some(a=>a.s<=s && a.e>=e);
-    if (covered) continue;
-    blocks += '<div class="block busy" style="top:'+((s-day.w0)/3600000*pxPerHour)+'px;height:'+Math.max((e-s)/3600000*pxPerHour,30)+'px">Busy '+fmtTime(s)+"–"+fmtTime(e)+"</div>";
+    segs += '<div class="seg '+(covered?"activity":"busy")+'" style="left:'
+      +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
-  for (const a of day.acts){
-    const s = Math.max(a.s,day.w0), e = Math.min(a.e,day.w1);
-    if (e<=s) continue;
-    blocks += '<div class="block activity" style="top:'+((s-day.w0)/3600000*pxPerHour)+'px;height:'+Math.max((e-s)/3600000*pxPerHour,48)+'px">'
-      +fmtTime(a.s)+"–"+fmtTime(a.e)+" · "+esc(a.title)
-      +(a.location?'<div class="loc">'+esc(a.location)+"</div>":"")+"</div>";
-  }
-  let rows = "";
-  for (let h=WIN_START;h<WIN_END;h++)
-    rows += '<div class="trow" style="height:'+pxPerHour+'px"><div class="hr">'+String(h).padStart(2,"0")+':00</div><div class="slot">'
-      +(h===WIN_START?blocks:"")+"</div></div>";
-  const free = day.status==="full"
-    ? "<div>Not free this day."+(day.key<CUTOFF?" Not taking plans before 7 Jan.":"")+"</div>"
-    : day.freeBlocks.map(([s,e])=>"<div>Free "+fmtTime(s)+"–"+fmtTime(e)+"</div>").join("");
+  const explain = day.key<CUTOFF
+    ? "Not taking plans before 7 Jan. Anything already on the calendar still shows below."
+    : day.status==="free" ? "Mike is free all day. Message him to arrange something."
+    : day.status==="partly" ? "Mike is partly free. The longest open stretch runs "+bestReason(day).replace("Longest free stretch: ","").toLowerCase()+"."
+    : "Mike is not free this day.";
+  const freeList = day.status==="full"
+    ? "<div>Not free this day.</div>"
+    : day.freeBlocks.map(([s,e])=>'<div><span class="dot">&#9679;</span> Free <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
+  const actCards = day.acts.map(a=>'<div class="act-card"><div class="ac-title">'+esc(a.title)+"</div>"
+    +'<div class="ac-when tnum">'+fmtTime(a.s)+"–"+fmtTime(a.e)+"</div>"
+    +(a.location?'<div class="ac-loc">'+esc(a.location)+"</div>":"")+"</div>").join("");
+  const busyList = day.merged
+    .filter(([s,e])=>!day.acts.some(a=>a.s<=s && a.e>=e))
+    .map(([s,e])=>'<div>Busy <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
   document.getElementById("sheet").innerHTML =
-    '<button class="close" id="closeDetail" aria-label="Close">&#10005;</button>'
-    +"<h2>"+DOW[day.dow]+" "+day.d+" "+MON[day.m]+"</h2>"
-    +'<div class="dstatus">'+statusText(day)
-    +(day.key===bestKey?'<span class="best-tag">BEST DAY</span>':"")+"</div>"
-    +squares(day)
-    +'<div class="timeline">'+rows+"</div>"
-    +'<div class="freelist">'+free+"</div>";
+    '<div class="d-date">'+DOW[day.dow]+" · "+MON[day.m]+" "+day.y+"</div>"
+    +'<h2><span class="tnum">'+pad2(day.d)+"</span> "+MON[day.m].slice(0,3)+"</h2>"
+    +'<div class="d-status '+day.status+'">'+statusText(day)
+    +(day.key===bestKey?' · Best Day':"")+"</div>"
+    +'<p class="d-explain">'+esc(explain)+"</p>"
+    +'<div class="timeline">'+segs+"</div>"
+    +'<div class="ticks tnum"><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span><span>21:00</span></div>'
+    +'<div class="d-full"><span class="tnum">'+Math.round(day.fullness*100)+"%</span> full</div>"
+    +'<div class="d-section">Still free</div><div class="d-free">'+freeList+"</div>"
+    +(actCards?'<div class="d-section">Shared activities</div>'+actCards:"")
+    +(busyList?'<div class="d-section">Busy times</div><div class="d-busy">'+busyList+"</div>":"")
+    +'<button id="backBtn">Back</button>';
   document.getElementById("detail").classList.add("open");
-  document.getElementById("closeDetail").onclick = closeDetail;
+  document.getElementById("backBtn").onclick = closeDetail;
 }
 function closeDetail(){ document.getElementById("detail").classList.remove("open"); }
 document.getElementById("detail").addEventListener("click", e=>{ if(e.target.id==="detail") closeDetail(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDetail(); });
 
-function renderAll(){ renderBest(); renderFilters(); renderMain(); renderList(); }
+function renderFooter(){
+  const asOf = Date.parse(DATA.asOf), p = hktParts(asOf);
+  const stale = Date.now() - asOf > 36*3600000;
+  document.getElementById("footer").innerHTML =
+    'Updated <span class="tnum">'+p.d+" "+MON[p.m].slice(0,3)+" "+fmtTime(asOf)+"</span> HKT"
+    +(stale?' · <span class="stale">Data may be stale</span>':"")
+    +'<div class="msg">Message Mike yourself to arrange a day.</div>';
+}
+function renderAll(){ renderBest(); renderFilters(); renderMain(); renderFooter(); }
 
 async function load(){
   const res = await fetch("data.json?t="+Date.now(), {cache:"no-store"});
   DATA = await res.json();
   buildDays();
-  const u = hktDate(Date.parse(DATA.asOf));
-  document.getElementById("updated").textContent = "Updated "+u.d+" "+MON[u.m].slice(0,3)+" "+fmtTime(Date.parse(DATA.asOf));
   renderAll();
 }
 document.getElementById("refresh").onclick = load;
@@ -444,20 +539,10 @@ document.getElementById("filterBtn").onclick = ()=>{
   document.getElementById("filterBtn").setAttribute("aria-expanded", open);
 };
 document.getElementById("clearBtn").onclick = ()=>{
-  filters.freeTime="any"; filters.parts.clear(); filters.weekend=false; filters.activity=false; renderAll();
+  filters.types.clear(); filters.parts.clear(); filters.hours="any"; renderAll();
 };
 document.getElementById("viewWeek").onclick = ()=>{ view="week"; renderMain(); };
 document.getElementById("viewMonth").onclick = ()=>{ view="month"; renderMain(); };
-document.getElementById("prev").onclick = ()=>{
-  if (view==="week") cursor -= 7*86400000;
-  else { const {y,m} = hktDate(cursor); cursor = dayStartMs(m===0?y-1:y, m===0?11:m-1, 1); }
-  renderMain();
-};
-document.getElementById("next").onclick = ()=>{
-  if (view==="week") cursor += 7*86400000;
-  else { const {y,m} = hktDate(cursor); cursor = dayStartMs(m===11?y+1:y, m===11?0:m+1, 1); }
-  renderMain();
-};
 load().catch(()=>{ document.getElementById("main").innerHTML = '<div class="empty">Could not load availability. Tap refresh.</div>'; });
 </script>
 </body>
