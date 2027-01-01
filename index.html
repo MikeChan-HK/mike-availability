@@ -507,7 +507,8 @@ function renderMonth(main){
     + '<span><span class="sw free"></span>Free</span>'
     + '<span><span class="sw partly"></span>Partly free</span>'
     + '<span><span class="sw full hatch"></span>Not free</span>'
-    + '<span><span class="sw negotiable"></span>Negotiable</span></div>'
+    + '<span><span class="sw negotiable"></span>Negotiable</span>'
+    + '<span>Public activities are open to join</span></div>'
     + monthGrid(y1,m1) + monthGrid(next.getUTCFullYear(), next.getUTCMonth());
   document.getElementById("mPrev").onclick = ()=>{ monthOffset--; renderMain(); };
   document.getElementById("mNext").onclick = ()=>{ monthOffset++; renderMain(); };
@@ -543,7 +544,7 @@ function openDetail(key){
     : day.freeBlocks.map(([s,e])=>'<div><span class="dot">&#9679;</span> Free <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
   const actCards = day.acts.map(a=>'<div class="act-card"><div class="ac-title">'+esc(a.title)+"</div>"
     +'<div class="ac-when tnum">'+fmtTime(a.s)+"–"+fmtTime(a.e)+"</div>"
-    +(a.location?'<div class="ac-loc">'+esc(a.location)+"</div>":"")+"</div>").join("");
+    +(a.location?'<div class="ac-loc">'+esc(a.location)+"</div>":"")+'<div class="ac-loc">Open to join Mike</div></div>').join("");
   const negList = (day.negMerged||[])
     .map(([s,e])=>'<div>Negotiable <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
   const busyList = day.merged
@@ -558,7 +559,7 @@ function openDetail(key){
     +'<div class="ticks tnum"><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span><span>21:00</span></div>'
     +'<div class="d-full"><span class="tnum">'+Math.round(day.fullness*100)+"%</span> full</div>"
     +'<div class="d-section">Still free</div><div class="d-free">'+freeList+"</div>"
-    +(actCards?'<div class="d-section">Shared activities</div>'+actCards:"")
+    +(actCards?'<div class="d-section">Open to join</div>'+actCards:"")
     +(negList?'<div class="d-section">Negotiable</div><div class="d-busy">'+negList+"</div>":"")
     +(busyList?'<div class="d-section">Busy times</div><div class="d-busy">'+busyList+"</div>":"")
     +'<button id="backBtn">Back</button>';
