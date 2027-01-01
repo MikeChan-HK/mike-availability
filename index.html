@@ -29,7 +29,6 @@ button{
 
 /* headline row: refresh at far right of the big headline */
 .headrow{display:flex;gap:16px;align-items:flex-end;margin:4px 0 10px}
-.windowline{color:var(--dim);font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 24px}
 #refresh{flex:none;margin-left:auto;margin-bottom:6px;border:3px solid var(--border);padding:8px 10px;font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase;background:var(--surface);color:var(--text);min-height:44px}
 #refresh:hover{background:var(--accent);color:var(--on-accent)}
 @media(max-width:640px){.headrow{gap:12px}#refresh{padding:8px;font-size:11px;margin-bottom:4px}}
@@ -77,8 +76,9 @@ button.opt.on{background:var(--black);color:var(--white);border-color:var(--whit
 /* week list */
 .weekhead{background:var(--black);color:var(--white);border:3px solid var(--border);border-bottom:none;padding:10px 14px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-top:22px}
 
-.colhead{display:grid;grid-template-columns:76px 52px 1fr auto;gap:12px;border:3px solid var(--border);border-bottom:2px solid var(--border);padding:8px 14px;font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;background:var(--surface)}
-.dayrow{display:grid;grid-template-columns:76px 52px 1fr auto;gap:12px;border:3px solid var(--border);border-top:none;padding:14px;background:var(--surface);cursor:pointer;align-items:start}
+.colhead{display:grid;grid-template-columns:76px 58px 1fr auto;gap:12px;border:3px solid var(--border);border-bottom:2px solid var(--border);padding:8px 14px;font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;background:var(--surface)}
+.dayrow{display:grid;grid-template-columns:76px 58px 1fr auto;gap:12px;border:3px solid var(--border);border-top:none;padding:14px;background:var(--surface);cursor:pointer;align-items:start}
+.dayrow>div:nth-child(3){text-align:right}
 .dayrow.free{background:var(--accent);color:var(--on-accent)}
 .dayrow.full{background:#171716}
 .dayrow .date{font-weight:900;text-transform:uppercase;line-height:1.2}
@@ -172,7 +172,6 @@ footer .msg{color:var(--text);margin-top:8px;font-size:16px}
   <h1>Mike's<br>Availability</h1>
   <button id="refresh" aria-label="Refresh">Refresh</button>
 </header>
-<div class="windowline">Free times shown <span class="tnum">10:00–21:00</span> HKT</div>
 
 <section class="bestgroup">
   <div class="best-head"><span>Best Day</span><span class="count tnum" id="bestCount"></span></div>
