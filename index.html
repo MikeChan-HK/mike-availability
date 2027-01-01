@@ -309,9 +309,9 @@ function buildDays(){
     const busyMs = merged.reduce((t,[s,e])=>t+e-s,0);
     const longest = freeBlocks.reduce((t,[s,e])=>Math.max(t,(e-s)/3600000),0);
     let status = (busyMs===0 && negMerged.length===0) ? "free" : (longest===0 ? "full" : "partly");
-    if (key < CUTOFF) status = negMerged.length ? "partly" : "full";
+    if (key < CUTOFF) status = acts.length ? "partly" : "full";
     DAYS.push({key,y:p.y,m:p.m,d:p.d,dow:p.dow,base,w0,w1,merged,negMerged,acts,freeBlocks,longest,status,
-      fullness: Math.min(1,(busyMs+negMerged.reduce((t,[s,e])=>t+e-s,0))/((WIN_END-WIN_START)*3600000)), idx:i});
+      fullness: status==="full" ? 1 : Math.min(1,(busyMs+negMerged.reduce((t,[s,e])=>t+e-s,0))/((WIN_END-WIN_START)*3600000)), idx:i});
   }
 }
 
