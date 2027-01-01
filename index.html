@@ -539,18 +539,10 @@ function openDetail(key){
     if (e>s) segs += '<div class="seg activity" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
-  if (day.key>=CUTOFF) for (const [s,e] of day.merged){
-    let parts=[[s,e]];
-    for (const a of day.acts){
-      const next=[];
-      for (const [ps,pe] of parts){
-        if (a.e<=ps || a.s>=pe) next.push([ps,pe]);
-        else { if (a.s>ps) next.push([ps,a.s]); if (a.e<pe) next.push([a.e,pe]); }
-      }
-      parts=next;
-    }
-    for (const [ps,pe] of parts) if (day.acts.length) segs += '<div class="seg negotiable" style="left:'
-      +((ps-day.w0)/span*100)+'%;width:'+((pe-ps)/span*100)+'%"></div>';
+  for (const t of (DATA.travel||[])){
+    const s=Math.max(Date.parse(t.start),day.w0), e=Math.min(Date.parse(t.end),day.w1);
+    if (e>s) segs += '<div class="seg negotiable" style="left:'
+      +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
   for (const [s,e] of (day.negMerged||[])){
     segs += '<div class="seg negotiable" style="left:'
@@ -567,7 +559,7 @@ function openDetail(key){
   const busyParts = [];
   for (const [s,e] of day.merged){
     let parts=[[s,e]];
-    for (const a of day.acts){
+    for (const a of [...day.acts, ...(DATA.travel||[]).map(t=>({s:Date.parse(t.start),e:Date.parse(t.end)}))]){
       const next=[];
       for (const [ps,pe] of parts){
         if (a.e<=ps || a.s>=pe) next.push([ps,pe]);
@@ -578,7 +570,7 @@ function openDetail(key){
     busyParts.push(...parts);
   }
   const busyList = busyParts
-    .map(([s,e])=>'<div>'+(day.acts.length?'Travel':'Busy')+' <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
+    .map(([s,e])=>'<div>Busy <span class="tnum">'+fmtTime(s)+"–"+fmtTime(e)+"</span></div>").join("");
   document.getElementById("sheet").innerHTML =
     '<div class="d-date">'+DOW[day.dow]+" · "+MON[day.m]+" "+day.y+"</div>"
     +'<h2><span class="tnum">'+pad2(day.d)+"</span> "+MON[day.m].slice(0,3)+"</h2>"
