@@ -309,7 +309,7 @@ function buildDays(){
     const busyMs = merged.reduce((t,[s,e])=>t+e-s,0);
     const longest = freeBlocks.reduce((t,[s,e])=>Math.max(t,(e-s)/3600000),0);
     let status = (busyMs===0 && negMerged.length===0) ? "free" : (longest===0 ? "full" : "partly");
-    if (key < CUTOFF) status = acts.length ? "partly" : "full";
+    if (key < CUTOFF) status = "full";
     DAYS.push({key,y:p.y,m:p.m,d:p.d,dow:p.dow,base,w0,w1,merged,negMerged,acts,freeBlocks,longest,status,
       fullness: status==="full" ? 1 : Math.min(1,(busyMs+negMerged.reduce((t,[s,e])=>t+e-s,0))/((WIN_END-WIN_START)*3600000)), idx:i});
   }
@@ -507,7 +507,6 @@ function renderMonth(main){
     + '<span><span class="sw free"></span>Free</span>'
     + '<span><span class="sw partly"></span>Partly free</span>'
     + '<span><span class="sw full hatch"></span>Not free</span>'
-    + '<span><span class="sw negotiable"></span>Negotiable</span>'
     + '<span>Open to join are blue!</span></div>'
     + monthGrid(y1,m1) + monthGrid(next.getUTCFullYear(), next.getUTCMonth());
   document.getElementById("mPrev").onclick = ()=>{ monthOffset--; renderMain(); };
@@ -534,7 +533,7 @@ function openDetail(key){
     segs += '<div class="seg busy" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
-  if (day.key>=CUTOFF) for (const a of day.acts){
+  for (const a of day.acts){
     const s=Math.max(a.s,day.w0), e=Math.min(a.e,day.w1);
     if (e>s) segs += '<div class="seg activity" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
@@ -542,10 +541,6 @@ function openDetail(key){
   for (const t of (DATA.travel||[])){
     const s=Math.max(Date.parse(t.start),day.w0), e=Math.min(Date.parse(t.end),day.w1);
     if (e>s) segs += '<div class="seg negotiable" style="left:'
-      +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
-  }
-  for (const [s,e] of (day.negMerged||[])){
-    segs += '<div class="seg negotiable" style="left:'
       +((s-day.w0)/span*100)+'%;width:'+((e-s)/span*100)+'%"></div>';
   }
   const freeList = (day.key<CUTOFF || day.freeBlocks.length===0)
@@ -581,8 +576,7 @@ function openDetail(key){
     +'<div class="d-full"><span class="tnum">'+Math.round(day.fullness*100)+"%</span> full</div>"
     +((day.key>=CUTOFF && day.freeBlocks.length)?'<div class="d-section">Still free</div><div class="d-free">'+freeList+"</div>":"")
     +(actCards?'<div class="d-section">Open to join</div>'+actCards:"")
-    +(negList?'<div class="d-section">Negotiable</div><div class="d-busy">'+negList+"</div>":"")
-    +((busyList && day.key>=CUTOFF && day.freeBlocks.length)?'<div class="d-section">Busy times</div><div class="d-busy">'+busyList+"</div>":"")
+    +((busyList && (day.key>=CUTOFF ? day.freeBlocks.length : day.acts.length))?'<div class="d-section">Busy times</div><div class="d-busy">'+busyList+"</div>":"")
     +'<button id="backBtn">Back</button>';
   document.getElementById("detail").classList.add("open");
   document.getElementById("backBtn").onclick = closeDetail;
